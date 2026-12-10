@@ -5,14 +5,19 @@
     ":dependencyDashboard",
     ":disableRateLimiting",
     "docker:enableMajor",
-    ":enablePreCommit",
+    "helpers:pinGitHubActionDigestsToSemver",
     "github>dstewen/renovate-config:autoMerge",
     "github>dstewen/renovate-config:commitMessage",
     "github>dstewen/renovate-config:labels",
-    "github>dstewen/renovate-config:semanticCommits"
+    "github>dstewen/renovate-config:semanticCommits",
+    "mergeConfidence:all-badges",
+    ":timezone(Australia/Melbourne)"
   ],
-  "timezone": "Australia/Melbourne",
   "dependencyDashboardTitle": "Renovate Dashboard 🤖",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["before 3am on the first day of the month"]
+  },
   "suppressNotifications": ["prEditedNotification", "prIgnoreNotification"],
   "rebaseWhen": "conflicted",
   "commitBodyTable": true,
